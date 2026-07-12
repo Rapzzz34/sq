@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "MEP Community"
+version = "1.0.0"
+id = "artifacts/mep"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25925
+
+[services.development]
+run = "pnpm --filter @workspace/mep run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mep", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mep/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25925"
+BASE_PATH = "/"
